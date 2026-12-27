@@ -24,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: kicad/kicad:10.0-full
+      options: --user root
 
     steps:
       - name: Checkout repository
