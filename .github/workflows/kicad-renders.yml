@@ -91,6 +91,7 @@ jobs:
         run: |
           set -euo pipefail
           OUT="$RUNNER_TEMP/kicad-renders"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           SHORT_SHA="$(git rev-parse --short HEAD)"
 
           cat > "$OUT/README.md" <<EOF
