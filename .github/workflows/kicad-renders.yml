@@ -1,0 +1,111 @@
+name: KiCad Renders
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.kicad_pcb'
+      - '**.kicad_sch'
+      - '**.kicad_pro'
+      - 'lib/**'
+      - '.github/workflows/kicad-renders.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kicad-renders
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    container:
+      image: kicad/kicad:10.0-full
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Export schematic and PCB renders
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/kicad-renders"
+          rm -rf "$OUT"
+          mkdir -p "$OUT"
+
+          SCH="balance2scharger.kicad_sch"
+          PCB="balance2scharger.kicad_pcb"
+
+          # 3D renders
+          kicad-cli pcb render \
+            --side top \
+            --width 1600 --height 1200 \
+            --output "$OUT/pcb_3d_top.png" \
+            "$PCB"
+
+          kicad-cli pcb render \
+            --side bottom \
+            --width 1600 --height 1200 \
+            --output "$OUT/pcb_3d_bottom.png" \
+            "$PCB"
+
+          kicad-cli pcb render \
+            --rotate '-45,0,35' \
+            --perspective \
+            --zoom 0.85 \
+            --width 1600 --height 1200 \
+            --output "$OUT/pcb_3d_iso.png" \
+            "$PCB"
+
+          # 2D footprint / copper / silkscreen views
+          kicad-cli pcb export svg \
+            --layers F.Cu,F.SilkS,F.CrtYd,F.Fab,Edge.Cuts \
+            --page-size-mode 2 \
+            --exclude-drawing-sheet \
+            --mode-single \
+            --check-zones \
+            --output "$OUT/pcb_front.svg" \
+            "$PCB"
+
+          kicad-cli pcb export svg \
+            --layers B.Cu,B.SilkS,B.CrtYd,B.Fab,Edge.Cuts \
+            --mirror \
+            --page-size-mode 2 \
+            --exclude-drawing-sheet \
+            --mode-single \
+            --check-zones \
+            --output "$OUT/pcb_back.svg" \
+            "$PCB"
+
+          # Schematic SVG
+          kicad-cli sch export svg --output "$OUT" "$SCH"
+          mv "$OUT/balance2scharger.svg" "$OUT/schematic.svg"
+
+          ls -lh "$OUT"
+
+      - name: Publish renders to renders branch
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/kicad-renders"
+          SHORT_SHA="$(git rev-parse --short HEAD)"
+
+          cat > "$OUT/README.md" <<EOF
+          # Auto-generated KiCad renders
+
+          Generated from \`main\` commit \`${SHORT_SHA}\` by \`.github/workflows/kicad-renders.yml\`.
+          EOF
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout --orphan renders
+          git rm -rf .
+          git clean -fdx
+          cp -a "$OUT"/. .
+
+          git add -A
+          git commit -m "Render KiCad views for ${SHORT_SHA}"
+          git push --force origin renders
