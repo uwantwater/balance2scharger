@@ -1,7 +1,7 @@
 (kicad_sch
-	(version 20260306)
+	(version 20261130)
 	(generator "eeschema")
-	(generator_version "10.0")
+	(generator_version "10.99")
 	(uuid "f203595b-8746-4805-832c-5197dbbd10ba")
 	(paper "A4")
 	(lib_symbols
@@ -709,6 +709,7 @@
 					)
 				)
 			)
+			(symbol "BQ25887RGER_1_1")
 			(embedded_fonts no)
 		)
 		(symbol "Connector:Conn_01x08_Pin"
@@ -4362,6 +4363,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C13167"
+			(at 25.4 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0603WAF2701T5E"
+			(at 25.4 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 25.4 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "2"
 			(uuid "deee7829-f00f-4244-8a1f-45437a39882f")
 		)
@@ -4445,6 +4464,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C173752"
+			(at 152.4 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "S2B-PH-K-S(LF)(SN)"
+			(at 152.4 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "JST"
+			(at 152.4 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "2"
 			(uuid "fb70ec06-70dd-4dff-8ccf-baa3b21a0b5d")
 		)
@@ -4525,6 +4562,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C25804"
+			(at 204.47 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 204.47 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 204.47 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "2"
 			(uuid "63fefdc5-7130-449c-86ad-c710e7037a4c")
@@ -4608,6 +4663,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C12891"
+			(at 260.35 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "CL31A226KAHNNNE"
+			(at 260.35 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 260.35 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "2"
 			(uuid "1018b98d-76e0-4f40-b011-f912dcf50eb2")
 		)
@@ -4687,6 +4760,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C6364759"
+			(at 247.65 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "ANR252012T1R0M"
+			(at 247.65 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "APV"
+			(at 247.65 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "1"
 			(uuid "f6cdc936-fe92-4a80-aac9-6154a6c1d82c")
@@ -4770,6 +4861,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C23186"
+			(at 80.01 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0603WAF5101T5E"
+			(at 80.01 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 80.01 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "2"
 			(uuid "0f32cc20-c621-4a43-a0f7-17872a044bbf")
 		)
@@ -4850,6 +4959,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C23025"
+			(at 148.59 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0603WAF3000T5E"
+			(at 148.59 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 148.59 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "2"
 			(uuid "e512da8a-d3f1-4931-8074-c2e1519bf288")
@@ -4932,6 +5059,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C23186"
+			(at 80.01 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0603WAF5101T5E"
+			(at 80.01 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 80.01 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "2"
 			(uuid "690d74d1-7b0f-41c3-9c7b-2d94a05ac208")
 		)
@@ -5013,6 +5158,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 149.86 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 149.86 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 149.86 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "2"
 			(uuid "c3a86328-74ad-420d-b9b3-ad5e7289044a")
 		)
@@ -5093,6 +5256,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C25804"
+			(at 199.39 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 199.39 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 199.39 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "2"
 			(uuid "f80df4bf-d046-4be1-a682-863bebc4555d")
@@ -5176,6 +5357,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C19666"
+			(at 248.92 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "CL10A475KO8NNNC"
+			(at 248.92 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 248.92 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "2"
 			(uuid "8e189257-698b-4ee5-a77a-f1d5dd77024a")
 		)
@@ -5258,6 +5457,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C15849"
+			(at 247.65 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 247.65 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 247.65 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "2"
 			(uuid "8975bc31-203c-422d-8a1f-10e55d9ee0d6")
 		)
@@ -5339,6 +5556,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C2774644"
+			(at 148.59 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "HP05W3F820JT5E"
+			(at 148.59 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 148.59 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "2"
 			(uuid "d0a68b7a-9716-4346-89d3-ac4f33d9916c")
 		)
@@ -5419,6 +5654,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C25804"
+			(at 25.4 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 25.4 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 25.4 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "2"
 			(uuid "6d6738de-980c-43c6-9b8b-224409b99bab")
@@ -5502,6 +5755,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C1622"
+			(at 255.27 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "CL10B473KB8NNNC"
+			(at 255.27 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 255.27 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "2"
 			(uuid "fdd27c5e-d11f-4bcc-b7a5-b0c6990f8a13")
 		)
@@ -5580,6 +5851,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C492407"
+			(at 120.65 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "PZ254V-11-08P"
+			(at 120.65 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "XFCN"
+			(at 120.65 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "3"
 			(uuid "146d91b6-4910-4de7-a548-0aed2269197e")
@@ -5689,6 +5978,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C2286"
+			(at 191.77 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "KT-0603R"
+			(at 191.77 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Hubei KENTO Elec"
+			(at 191.77 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "2"
 			(uuid "dd819aed-89f6-497d-9c20-078e74538908")
@@ -5848,6 +6155,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 191.77 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 191.77 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 191.77 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "2"
 			(uuid "4e4ec4e6-8acc-45bc-a671-d064fdef0169")
 		)
@@ -5927,6 +6252,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C5246813"
+			(at 60.96 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "USB4125-GF-A-0190"
+			(at 60.96 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Global Connector Technology"
+			(at 60.96 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "A9"
 			(uuid "52cf2906-dd16-4dcf-a4c3-051a20911e31")
@@ -6024,6 +6367,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 149.86 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 149.86 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 149.86 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "2"
 			(uuid "ef837f22-fb15-485a-a8bb-bf5aac82b6ed")
 		)
@@ -6106,6 +6467,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C15850"
+			(at 248.92 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 248.92 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 248.92 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "2"
 			(uuid "7240b6e3-5c9c-428c-88a9-7d49ec9ffc2e")
 		)
@@ -6186,6 +6565,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C25804"
+			(at 185.42 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 185.42 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 185.42 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "2"
 			(uuid "43aa73bd-aaa6-4a47-a609-9b7e8eb8be99")
@@ -6423,6 +6820,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C12891"
+			(at 248.92 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "CL31A226KAHNNNE"
+			(at 248.92 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 248.92 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "2"
 			(uuid "5d85d062-c238-4625-ac1c-c335f89ba573")
 		)
@@ -6503,6 +6918,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C25804"
+			(at 198.12 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 198.12 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 198.12 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "2"
 			(uuid "4fab3456-05ec-4f32-a33a-35041190726a")
@@ -6585,6 +7018,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C15850"
+			(at 240.03 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 240.03 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 240.03 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "2"
 			(uuid "843d0bae-09fc-4956-b4ec-e50c74552e72")
 		)
@@ -6665,6 +7116,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C23179"
+			(at 199.39 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0603WAF4700T5E"
+			(at 199.39 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 199.39 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "2"
 			(uuid "b2ad4d20-bf5f-44f8-a1e9-df2fc6ba561b")
@@ -6748,6 +7217,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C173752"
+			(at 152.4 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "S2B-PH-K-S(LF)(SN)"
+			(at 152.4 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "JST"
+			(at 152.4 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "2"
 			(uuid "58ce07bd-d59d-4d69-9c59-61169931246f")
@@ -6915,6 +7402,18 @@
 				)
 				(justify bottom)
 			)
+		)
+		(property "LCSC" "C2761614"
+			(at 58.42 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 58.42 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "20"
 			(uuid "e27f6fba-833d-4a2f-9952-5387220923f6")
