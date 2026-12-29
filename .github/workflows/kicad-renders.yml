@@ -23,7 +23,7 @@ jobs:
   render:
     runs-on: ubuntu-latest
     container:
-      image: kicad/kicad:nightly-full
+      image: kicad/kicad:11.0.0-rc1-full
       options: --user root
 
     steps:
