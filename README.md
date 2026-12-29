@@ -4,7 +4,7 @@ A KiCad schematic and 2-layer PCB for an I²C-controlled **2-cell (2S) LiPo boos
 
 * **Target batteries:** 2× **503035** LiPo cells in series (2S, 8.4 V max, **200–250 mA** recommended charge current depending on manufacturer).
 * **Target host MCU:** **STM32F411CEU6** (3.3 V logic).
-* **Status:** Schematic and 2-layer PCB complete (`48.05 × 32.05 mm`). DRC is clean (**0 errors, 0 warnings, 0 unconnected items, 0 schematic parity mismatches**). Host header (`J2`), dual JST-PH cell connectors (`J3`/`J4`), and battery solder/test pads (`TP1`–`TP3`) are populated.
+* **Status:** Schematic and 2-layer PCB complete (`35.65 × 32.05 mm`). DRC is clean (**0 errors, 0 warnings, 0 unconnected items, 0 schematic parity mismatches**). Host header (`J2`), dual JST-PH cell connectors (`J3`/`J4`) with polarity silkscreen (`BAT1+-`/`BAT2+-`), battery solder/test pads (`TP1`–`TP3`), and BOM MPN fields are populated.
 
 ---
 
@@ -60,22 +60,22 @@ A KiCad schematic and 2-layer PCB for an I²C-controlled **2-cell (2S) LiPo boos
 
 | Parameter | Value |
 | :--- | :--- |
-| **Board size** | `48.05 × 32.05 mm` |
+| **Board size** | `35.65 × 32.05 mm` (`35.60 × 32.00 mm` outline) |
 | **Stackup** | 2-layer FR4 (`F.Cu` / `B.Cu`), `1.6 mm` total thickness (`35 µm` / 1 oz copper) |
-| **Complexity** | `31` footprints, `24` nets, `189` tracks, `14` vias, `8` copper zones |
+| **Complexity** | `31` footprints, `24` nets, `192` tracks, `14` vias, `8` copper zones |
 | **Mounting holes** | None |
 | **Design rules** | `0.20 mm` min clearance & track width, `0.50 mm` min via dia, `0.30 mm` min drill, `0.10 mm` min annular ring, `0.50 mm` copper-to-edge, `0.80 mm` min silkscreen text height |
-| **Track widths** | `0.50 mm` on power/switching nets (`BAT`, `BAT-`, `BAT_MID`, `PMID`, `SNS`, `SW`, `USB_POWER_IN`) with `0.20–0.25 mm` neck-downs at `U1`'s `0.50 mm`-pitch QFN pins; `0.20 mm` on signals |
-| **Vias & thermal pad** | `0.60 mm` pad / `0.30 mm` drill (`0.15 mm` annular ring) on board vias; `U1` pads `26`–`30` updated to `0.50 mm` pad / `0.30 mm` drill (`0.10 mm` annular ring) |
-| **Ground plane** | Solid single-island `B.Cu` ground pour (`/BAT-`, `~1320 mm²`, `0.50 mm` clearance) |
-| **DRC / parity** | **PASS** — `0` violations, `0` unconnected items, `0` courtyard issues, `0` schematic parity mismatches (KiCad `10.0.9`) |
+| **Track widths** | `0.50 mm` on power/switching nets (`BAT`, `BAT-`, `BAT_MID`, `PMID`, `SNS`, `SW`, `USB_POWER_IN`) with `0.20–0.30 mm` neck-downs at `U1`'s `0.50 mm`-pitch QFN pins; `0.20 mm` on signals |
+| **Vias & thermal pad** | `0.60 mm` pad / `0.30 mm` drill (`0.15 mm` annular ring) on board vias; `U1` pads `26`–`30` use `0.50 mm` pad / `0.30 mm` drill (`0.10 mm` annular ring), tented on `B.Cu` |
+| **Copper zones** | All `8` zones set to `0.15 mm` min width; solid `B.Cu` ground pour (`/BAT-`, `0.25 mm` clearance) |
+| **DRC / parity** | **PASS** — `0` violations, `0` unconnected items, `0` schematic parity mismatches (KiCad `10.99.0`) |
 
 ### Layout & Fabrication Notes
-* **Switching node (`SW`):** The high-current boost path (`U1.17/18 → L1.2`) is routed directly on `F.Cu` (`~4.2 mm`, `0.50 mm` wide, no vias). Only the low-current `C3` (`47 nF`) bootstrap branch drops to `B.Cu` via 2 vias to clear `C5`/`C7`.
-* **Thermal vias (`U1.26`–`30`):** `0.30 mm` drill / `0.50 mm` pad gives a `0.10 mm` annular ring — passes KiCad DRC, worth double-checking against your chosen fab's standard PTH annular ring spec in their Gerber viewer.
-* **Silkscreen:** Individual component reference designators are hidden for a clean top face; board edges and test pads are labeled directly (`3v3`, `GND`, `~PG`, `STAT`, `CD`, `SDA`, `SCL`, `~INT`, `STATUS`, `+`, `MID`, `-`).
-* **USB-C edge placement (`J1`):** `F.Fab` front edge sits `+0.17 mm` past the top board edge for plug clearance.
-* **`U1` exposed pad (`25`):** Includes a 4-quadrant `F.Paste` stencil mask inside `lib/foots.pretty/IC_BQ25887RGER.kicad_mod`.
+* **Switching node (`SW`) & bootstrap (`C3`):** The high-current boost path (`U1.17/18 → L1.2`) stays short on `F.Cu` with no vias, and `SNS`/`BAT` stay on `F.Cu` directly at `C5`/`C7`/`C6`. Because `BAT` and `SNS` sit between `BTST` (`U1.12`) and `SW` (`U1.17/18`), only the low-current `C3` (`47 nF`) bootstrap branch drops to `B.Cu` to cross over.
+* **QFN solder mask (`U1`):** All `25` SMD pads on `U1` (`1`–`25`, including the exposed pad) use `solder_mask_margin = 0` to preserve adequate solder-mask dams on the `0.50 mm`-pitch package.
+* **Thermal vias (`U1.26`–`30`):** `0.30 mm` drill / `0.50 mm` pad gives a `0.10 mm` annular ring; `F.Paste` on pad `25` is split into 4 quadrants with `0.20 mm` cross gaps aligned to the vias.
+* **Silkscreen:** Component reference designators are hidden for a clean top face; board edges, battery connectors, and test pads are labeled directly (`3v3`, `GND`, `~PG`, `STAT`, `CD`, `SDA`, `SCL`, `~INT`, `STATUS`, `BAT2+-`, `BAT1+-`, `-`, `MID`, `+`).
+* **Connector polarity:** `J3` is labeled `BAT1+-` (top cell: `BAT` / `BAT_MID`) and `J4` is labeled `BAT2+-` (bottom cell: `BAT_MID` / `BAT-`) to prevent reversed JST-PH LiPo leads.
 
 ---
 
@@ -111,13 +111,29 @@ A KiCad schematic and 2-layer PCB for an I²C-controlled **2-cell (2S) LiPo boos
 
 ---
 
-## BOM & Ordering Notes
+## Selected BOM Parts
 
-* **`R10` (`82 Ω`, `0805`):** Ensure the selected part is rated **≥ 0.25 W** (worst-case balancing dissipation is ~0.22 W at 4.2 V; consider stepping up to `1206` / 0.5 W if you want more thermal margin).
-* **`C5`, `C7` (`22 µF`, `1206`) & `C6` (`10 µF`, `0805`):** Use **≥ 16 V** rated ceramic capacitors (**25 V** preferred for better DC bias derating on the 8.4 V 2S output).
-* **`D1` (`LED_0603`):** Use a **red, amber, or yellow-green** LED ($V_f \approx 1.8\text{–}2.2\text{ V}$). Avoid blue/white LEDs ($V_f \approx 3.0\text{–}3.2\text{ V}$) since they do not have enough headroom on 3.3 V.
-* **All other resistors (`R1`–`R9`, `R11`–`R14`):** Standard **imperial `0603`** (`R_0603_1608Metric`). Each dissipates < 4 mW.
-* **`L1` (`1 µH`):** Verify saturation current rating matches your peak inductor current and that the physical part matches `Inductor_SMD:L_APV_ANR252012`.
+All populated components carry `MPN` and `Manufacturer` fields on the schematic (synced to the PCB); `TP1`–`TP3` are bare copper pads.
+
+| Refs | Value | Package | MPN | Key Rating / Reason |
+| :--- | :--- | :--- | :--- | :--- |
+| `U1` | `BQ25887RGER` | VQFN-24-EP | `BQ25887RGER` (TI) | 2S boost charger with cell balancing |
+| `L1` | `1uH` | `ANR252012` | `ANR252012T1R0M` (APV) | `Isat` 2.9 A, `Irms` 2.1 A, shielded |
+| `C1` | `1uF` | `0603` | `CL10A105KB8NNNC` (Samsung) | 50 V, X5R (`VBUS`) |
+| `C2`, `C6` | `10uF` | `0805` | `CL21A106KAYNNNE` (Samsung) | 25 V, X5R (`PMID`, 8.4 V `BAT`) |
+| `C3` | `47nF` | `0603` | `CL10B473KB8NNNC` (Samsung) | 50 V, X7R (`BTST`–`SW`) |
+| `C4` | `4.7uF` | `0603` | `CL10A475KO8NNNC` (Samsung) | 16 V, X5R (`REGN`) |
+| `C5`, `C7` | `22uF` | `1206` | `CL31A226KAHNNNE` (Samsung) | 25 V, X5R (DC-bias headroom on `SNS`) |
+| `R10` | `82` | `0805` | `HP05W3F820JT5E` (UNI-ROYAL) | **333 mW**, ±1% (covers ~0.22 W max balance load) |
+| `R1`–`R7`, `R12` | `10k` | `0603` | `0603WAF1002T5E` (UNI-ROYAL) | ±1%, 100 mW |
+| `R8` | `2.7k` | `0603` | `0603WAF2701T5E` (UNI-ROYAL) | ±1%, 100 mW (`ILIM` cap) |
+| `R9` | `300` | `0603` | `0603WAF3000T5E` (UNI-ROYAL) | ±1%, 100 mW (`MID` protection) |
+| `R11` | `470` | `0603` | `0603WAF4700T5E` (UNI-ROYAL) | ±1%, 100 mW (`STAT` LED limit) |
+| `R13`, `R14` | `5.1k` | `0603` | `0603WAF5101T5E` (UNI-ROYAL) | ±1%, 100 mW (USB-C `CC1`/`CC2` Rd) |
+| `D1` | `red` | `0603` | `KT-0603R` (KENTO) | Red, `Vf` 1.8–2.4 V (headroom on 3.3 V) |
+| `J1` | 6P USB-C | `GCT_USB4125-xx-x-0190` | `USB4125-GF-A-0190` (GCT) | Power-only 6-pin receptacle |
+| `J2` | 1×8 header | `P2.54mm` TH | `PZ254V-11-08P` (XFCN) | Host MCU interface |
+| `J3`, `J4` | 1×2 JST-PH | `P2.00mm` RA | `S2B-PH-K-S(LF)(SN)` (JST) | Per-cell 2S battery connectors |
 
 ---
 
@@ -127,7 +143,7 @@ The `BQ25887RGER` symbol in `lib/BQ25887RGER.kicad_sym` was imported from SnapED
 
 * **Duplicate pin suffixes (`__1`, `__2`, ...):** Multi-pin nets (`BAT`/`BAT__1`, `SNS`/`SNS__1`, `SW`/`SW__1`, `PMID`/`PMID__1`, `GND`/`GND__1`, `EXP`/`EXP__1`–`EXP__5`) are suffixed for uniqueness. Pads `26`–`30` are the thermal vias inside exposed pad `25`; **all of `25`–`30` are tied to `GND` (`BAT-`)**.
 * **Footprint property in `.kicad_sym`:** The raw library symbol references `BQ25887RGER:IC_BQ25887RGER`, while `fp-lib-table` registers the local footprint library as `foots` (`${KIPRJMOD}/lib/foots.pretty`). The schematic instance `U1` already overrides this correctly to `foots:IC_BQ25887RGER`.
-* **Expected ERC messages (`9` errors, `3` warnings — harmless):**
+* **Expected ERC messages (`9` errors, `4` warnings — harmless):**
   * `power_pin_not_driven` (8 errors) on `U1`'s `BAT`, `BTST`, `VBUS`, `CBSET`, `REGN`, `SW`, `PMID`, `GND` — caused by SnapEDA marking them all `power_in` without `PWR_FLAG` symbols.
   * `Output` connected to `Output` (1 error) on `U1:15` (`SNS`) and `U1:16` (`SNS__1`) — shorting those two pins together is required by the datasheet.
-  * `multiple_net_names` (3 warnings: `USB_POWER_IN`/`VBUS`, `BAT`/`BAT+`, `BAT-`/`GND`) — naming redundancy kept for readability (`USB_POWER_IN`, `BAT`, and `BAT-` are used in the netlist).
+  * `multiple_net_names` (4 warnings: `GND`/`USB_POWER_GND`, `BAT`/`BAT+`, `BAT-`/`GND`, `USB_POWER_IN`/`VBUS`) — naming redundancy kept for readability (`GND`, `BAT`, `BAT-`, and `USB_POWER_IN` are used in the netlist).
